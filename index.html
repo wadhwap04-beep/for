@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For my future Dr Asmita 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffecd2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #ff6b9d;
+            margin-bottom: 20px;
+            animation: bounce 1s ease infinite;
+        }
+
+        .question {
+            font-size: 1.5em;
+            color: #555;
+            margin-bottom: 40px;
+        }
+
+        .gif-container {
+            margin: 30px 0;
+        }
+
+        .gif-container img {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            object-fit: cover;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .yes-btn {
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+        }
+
+        .yes-btn:hover {
+            background: #ff5a8e;
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.6);
+        }
+
+        .no-btn {
+            background: #f0f0f0;
+            color: #666;
+            border: 2px solid #ddd;
+            padding: 15px 30px;
+            font-size: 1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .no-btn:hover {
+            background: #e0e0e0;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 182, 193, 0.95);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .celebration-content {
+            text-align: center;
+            color: white;
+        }
+
+        .celebration-content h2 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: pulse 1s ease infinite;
+        }
+
+        .celebration-content p {
+            font-size: 1.5em;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💝 Valentine's Day 💝</h1>
+        <p class="question">Hey my beautiful smart amazing girlfriend, Will you be my Valentine?</p>
+        
+        <div class="gif-container">
+            <img src= "https://i.imgur.com/hN2Mess.jpeg" alt="Cute asking">
+        </div>
+
+        <div class="buttons">
+            <button class="yes-btn" id="yesBtn">Yes! 💕</button>
+            <button class="no-btn" id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div class="celebration" id="celebration">
+        <div class="celebration-content">
+            <h2>🎉 GOOD SHOT BHAIYA 🎉</h2>
+            <p>I'm so happy that I get to call you my girlfriend and my valentine, you make me the happiest man on earth and I can't wait to see you and hug you 💕</p>
+            <div style="font-size: 5em; margin-top: 20px;">❤️💖💕💗💝</div>
+        </div>
+    </div>
+
+    <script>
+        // ===== CUSTOMIZATION SECTION - CHANGE THESE VALUES =====
+        
+        // Change the "No" button responses (add or modify as many as you want!)
+        const noTexts = [
+            "Are you sure?",
+            "Really?",
+            "Think again!",
+            "You sure about that?",
+            "Maybe reconsider?",
+            "Don't be shy!",
+            "Give it a chance!",
+            "Pretty please?",
+            "You might regret this!",
+            "What if you say yes?",
+            "Last chance!",
+            "Surely you jest!",
+            "Don't do this to me!",
+            "I'm gonna cry...",
+            "You're breaking my heart!",
+            "Think of the good times!",
+            "But why not?",
+            "Please?",
+            "The button is right there!",
+            "Just click yes!"
+        ];
+        
+        // Change how much bigger the Yes button gets each time (0.15 = 15% bigger)
+        const yesButtonGrowthRate = 0.10;
+        
+        // ===== END CUSTOMIZATION SECTION =====
+        
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const celebration = document.getElementById('celebration');
+        
+        let noClickCount = 0;
+        let yesBtnSize = 1;
+        
+        noBtn.addEventListener('mouseenter', function() {
+            noClickCount++;
+            
+            // Change the text
+            if (noClickCount < noTexts.length) {
+                noBtn.textContent = noTexts[noClickCount];
+            } else {
+                noBtn.textContent = noTexts[Math.floor(Math.random() * noTexts.length)];
+            }
+            
+            // Make yes button bigger
+            yesBtnSize += yesButtonGrowthRate;
+            yesBtn.style.transform = `scale(${yesBtnSize})`;
+            yesBtn.style.padding = `${20 * yesBtnSize}px ${40 * yesBtnSize}px`;
+        });
+        
+        yesBtn.addEventListener('click', function() {
+            celebration.style.display = 'flex';
+            
+            // Create heart rain
+            createHeartRain();
+        });
+        
+        function createHeartRain() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.textContent = '❤️';
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = '-50px';
+                    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    heart.style.transition = 'all 3s linear';
+                    heart.style.zIndex = '1001';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.style.top = '100vh';
+                        heart.style.opacity = '0';
+                    }, 100);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 3100);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
